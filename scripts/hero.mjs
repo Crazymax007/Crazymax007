@@ -50,7 +50,7 @@ const order = cells.map((_, i) => i).sort(() => rand() - 0.5);
 order.forEach((ci, n) => { cells[ci].b = Math.floor((n / cells.length) * BUCKETS); });
 
 const FIG_H = 480, p = FIG_H / ROWS, fx = 40, fy = (H - FIG_H) / 2, gap = Math.max(1, p * 0.14);
-const NP = 12, NS = 11, nameCols = NAME.length * 6 - 1, nx = 300, ny = 205;
+const NP = 12, NS = 11, nx = 300, ny = 190;
 
 export function heroSvg(name) {
   const T = THEMES[name], a = new Anim();
@@ -63,22 +63,20 @@ export function heroSvg(name) {
     }
     figure += `<g class="${a.cls(0.1 + (b * BUILD) / BUCKETS)}">${paths}</g>`;
   }
-  let off = '', lit = '';
-  const litCols = Array.from({ length: nameCols }, () => '');
+  // name: dim grid always on; lit cells pop in at random, in the same time slots as the figure
+  let off = '';
+  const litB = Array.from({ length: BUCKETS }, () => '');
   for (let L = 0; L < NAME.length; L++) {
     const g = FONT5[NAME[L]];
     for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
-      const col = L * 6 + c, d = rect(nx + col * NP, ny + r * NP, NS);
+      const d = rect(nx + (L * 6 + c) * NP, ny + r * NP, NS);
       off += d;
-      if (g[r][c] === '1') litCols[col] += d;
+      if (g[r][c] === '1') litB[Math.floor(rand() * BUCKETS)] += d;
     }
   }
-  litCols.forEach((d, col) => {
-    if (d) lit += `<g class="${a.cls(0.4 + (col * 1.8) / nameCols)}"><path fill="${T.lit}" d="${d}"/></g>`;
-  });
+  const lit = litB.map((d, b) => (d ? `<g class="${a.cls(0.1 + (b * BUILD) / BUCKETS)}"><path fill="${T.lit}" d="${d}"/></g>` : '')).join('');
   const sy = ny + 7 * NP + 56;
   const body = `<g>${figure}</g><path fill="${T.off}" d="${off}"/>${lit}` +
-    `<g class="${a.cls(0.2)}"><text x="${nx}" y="${ny - 28}" font-size="24" fill="${T.text}">$ whoami</text></g>` +
     `<g class="${a.cls(2.6)}"><text x="${nx}" y="${sy}" font-size="28" fill="${T.dim}">Software Developer</text>` +
     `<rect class="cur" x="${f2(nx + 19 * 16.9 + 6)}" y="${sy - 22}" width="14" height="26" fill="${T.text}"/></g>`;
   return shell(T, W, H, 'AMMARIN, Software Developer', body, a);

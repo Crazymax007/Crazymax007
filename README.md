@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=b28e27ab">
-  <img src="assets/hero-light.svg?v=e1bdaea3" alt="AMMARIN, Software Developer" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=4d4bb749">
+  <img src="assets/hero-light.svg?v=27ae9b01" alt="AMMARIN, Software Developer" width="100%">
 </picture>
 
 <picture>

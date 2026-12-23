@@ -7,7 +7,7 @@ const token = process.env.GITHUB_TOKEN;
 if (!token) { console.error('GITHUB_TOKEN is not set'); process.exit(1); }
 
 const query = `query($login:String!){user(login:$login){
-  contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions restrictedContributionsCount
+  contributionsCollection{
     contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}
   repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100){totalCount nodes{
     name description url stargazerCount primaryLanguage{name color}
@@ -35,11 +35,7 @@ try {
   });
 
   const data = {
-    stats: {
-      // private-repo activity arrives as one lumped count (needs "Include private contributions" on the profile)
-      commits: cc.totalCommitContributions + cc.restrictedContributionsCount, prs: cc.totalPullRequestContributions, issues: cc.totalIssueContributions,
-      stars: repos.reduce((s, r) => s + r.stargazerCount, 0), repos: u.repositories.totalCount,
-    },
+    stats: { contribs: cc.contributionCalendar.totalContributions, stars: repos.reduce((s, r) => s + r.stargazerCount, 0), repos: u.repositories.totalCount },
     languages: [...langs.values()].sort((a, b) => b.bytes - a.bytes),
     totalContributions: cc.contributionCalendar.totalContributions,
     calendar: cc.contributionCalendar.weeks.map((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount, level: d.contributionLevel }))),

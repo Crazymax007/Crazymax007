@@ -13,7 +13,7 @@ const txt = (x, y, size, fill, s, extra = '') => `<text x="${f2(x)}" y="${f2(y)}
 // ---------- 2. timeline (git log) ----------
 function timeline(T) {
   const a = new Anim(), P = 72, y0 = 92, n = cfg.timeline.length;
-  let body = header(T, a, '$ git log --graph');
+  let body = header(T, a, 'Experience');
   cfg.timeline.forEach((e, i) => {
     const y = y0 + i * P;
     const link = i < n - 1 ? `<path d="M40 ${y + 18}V${y + P}" stroke="${T.border}" stroke-width="3"/>` : '';
@@ -37,7 +37,7 @@ const ICONS = {
 };
 function stack(T) {
   const a = new Anim();
-  let body = header(T, a, '$ cat stack.txt');
+  let body = header(T, a, 'Tech stack');
   cfg.stack.forEach((s, i) => {
     const x = 30 + (i % 3) * 270, y = 80 + Math.floor(i / 3) * 130;
     body += `<g class="${a.cls(0.3 + i * 0.3, true)}"><rect x="${x}" y="${y}" width="252" height="104" rx="8" fill="${T.off}"/>` +
@@ -65,11 +65,12 @@ function langList() {
 }
 function stats(T) {
   const a = new Anim(), S = data.stats;
-  const bars = [['commits', S.commits], ['PRs', S.prs], ['issues', S.issues], ['stars', S.stars], ['repos', S.repos]];
+  const active = data.calendar.flat().filter((d) => d.count > 0).length;
+  const bars = [['contribs', S.contribs], ['active days', active], ['repos', S.repos], ['stars', S.stars]];
   const max = Math.max(...bars.map(([, v]) => v), 1), ROWS = 10, base = 390;
-  let body = header(T, a, '$ gh stats --last-year');
+  let body = header(T, a, 'Stats · last 12 months');
   bars.forEach(([label, v], i) => {
-    const cx = 64 + i * 88, n = v ? Math.max(1, Math.round(ROWS * Math.sqrt(v / max))) : 0; // sqrt scale; exact value is printed above
+    const cx = 64 + i * 120, n = v ? Math.max(1, Math.round(ROWS * Math.sqrt(v / max))) : 0; // sqrt scale; exact value is printed above
     for (let j = 0; j < n; j++) {
       const y = base - (j + 1) * 28 + 4;
       body += `<g class="${a.cls(0.3 + i * 0.3 + j * 0.07)}"><path fill="${T.shades[Math.min(4, Math.floor((j / ROWS) * 5))]}" d="${rect(cx - 26, y, 24)}${rect(cx + 2, y, 24)}"/></g>`;
@@ -91,7 +92,7 @@ function stats(T) {
     const y = 322 + i * 30, pct = l.pct < 1 ? '<1' : Math.round(l.pct);
     body += `<g class="${a.cls(2.4 + i * 0.12)}"><path fill="${l.color ?? T.dim}" d="${rect(500, y - 15, 16)}"/>${txt(526, y, 22, T.text, `${l.name} ${pct}%`)}</g>`;
   });
-  const alt = `Last 12 months: ${S.commits} commits, ${S.prs} PRs, ${S.issues} issues; ${S.stars} stars on ${S.repos} public repos. Top languages: ${langs.map((l) => l.name).join(', ')}`;
+  const alt = `Last 12 months: ${S.contribs} contributions on ${active} active days; ${S.stars} stars on ${S.repos} public repos. Top languages: ${langs.map((l) => l.name).join(', ')}`;
   return [shell(T, W, 460, alt, body, a), alt];
 }
 
@@ -108,7 +109,7 @@ function streaks() {
 function contrib(T) {
   const a = new Anim(), weeks = data.calendar, n = weeks.length, pitch = 800 / n, sq = pitch * 0.82;
   const LV = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-  let body = header(T, a, '$ git shortlog --since="1 year ago"');
+  let body = header(T, a, 'Contributions · last year');
   weeks.forEach((w, c) => {
     const d = ['', '', '', '', ''];
     for (const day of w) d[LV[day.level]] += rect(30 + c * pitch, 80 + new Date(day.date + 'T00:00:00Z').getUTCDay() * pitch, sq);

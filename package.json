@@ -12,5 +12,9 @@
   "type": "module",
   "dependencies": {
     "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "opentype.js": "^2.0.2"
   }
 }

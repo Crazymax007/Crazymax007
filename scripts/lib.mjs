@@ -1,6 +1,8 @@
-// Shared bits: themes, animation keyframe registry, SVG shell.
+// Shared bits: themes, animation keyframe registry, SVG shell, outlined text.
+import { readFileSync } from 'node:fs';
+import opentype from 'opentype.js';
 export const CYCLE = 4; // seconds; every animated element shares this duration and plays once
-export const FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+export const FONT = "'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 
 export const THEMES = {
   dark: {
@@ -44,12 +46,12 @@ export class Anim {
 export function shell(T, w, h, title, body, a, { panel = true, extra = '' } = {}) {
   const bg = panel ? `<rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" rx="12" fill="${T.bg}" stroke="${T.border}"/>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t"><title id="t">${esc(title)}</title>` +
-    `<style>text{font-family:${FONT}}${a.css()}${extra}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>${bg}${body}</svg>`;
+    `<style>text{font-family:${FONT}}${a.css()}${extra}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>${flushDefs()}${bg}${body}</svg>`;
 }
 
 export function header(T, a, label) {
   const cells = [1, 2, 3].map((i) => `<path fill="${T.shades[i]}" d="${rect(30 + (i - 1) * 16, 26, 12)}"/>`).join('');
-  return `<g class="${a.cls(0.1)}">${cells}<text x="86" y="38" font-size="22" fill="${T.text}">${esc(label)}</text></g>`;
+  return `<g class="${a.cls(0.1)}">${cells}${txt(86, 38, 20, T.text, label, 'font-weight="700"')}</g>`;
 }
 
 const mark = /[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/; // Thai combining marks take no width
@@ -67,3 +69,32 @@ export function wrap(text, max, maxLines) {
   if (i < cs.length) out[out.length - 1] = out[out.length - 1].replace(/.$/u, '') + '…';
   return out;
 }
+
+// ---- text as outlines (JetBrains Mono, OFL): looks the same everywhere, no font loading in the SVG ----
+const load = (w) => {
+  const b = readFileSync(new URL(`../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff`, import.meta.url));
+  return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+};
+const FONTS = { 400: load(400), 700: load(700) };
+const glyphs = new Map(); // glyph paths are defined once per SVG and referenced with <use>
+const glyphId = (ch, bold) => {
+  const k = (bold ? 'b' : 'r') + ch.codePointAt(0);
+  if (!glyphs.has(k)) glyphs.set(k, { id: 'g' + glyphs.size, d: FONTS[bold ? 700 : 400].charToGlyph(ch).getPath(0, 0, 100).toPathData(0) });
+  return glyphs.get(k).id;
+};
+const flushDefs = () => {
+  const d = [...glyphs.values()].map((g) => `<path id="${g.id}" d="${g.d}"/>`).join('');
+  glyphs.clear();
+  return d ? `<defs>${d}</defs>` : '';
+};
+export function txt(x, y, size, fill, s, extra = '') {
+  const bold = /font-weight="700"/.test(extra), anchor = (extra.match(/text-anchor="(\w+)"/) || [])[1] || 'start';
+  const f = FONTS[bold ? 700 : 400], chars = [...s];
+  // glyph missing in the font (e.g. Thai): fall back to a normal <text> so the system font draws it
+  if (chars.some((c) => c !== ' ' && !f.charToGlyphIndex(c))) return `<text x="${f2(x)}" y="${f2(y)}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
+  const adv = 60, w = chars.length * adv * (size / 100);
+  const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+  const uses = chars.map((c, i) => (c === ' ' ? '' : `<use href="#${glyphId(c, bold)}" x="${i * adv}"/>`)).join('');
+  return `<g transform="translate(${f2(x0)} ${f2(y)}) scale(${size / 100})" fill="${fill}">${uses}</g>`;
+}
+export const textWidth = (s, size) => [...s].length * 0.6 * size;

@@ -1,7 +1,7 @@
 // Builds every SVG in assets/, README.md and preview.html from config.json + data.json.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { THEMES, Anim, shell, header, rect, f2, esc, wrap } from './lib.mjs';
+import { THEMES, Anim, shell, header, rect, f2, esc, wrap, txt, textWidth } from './lib.mjs';
 import { heroSvg } from './hero.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -9,19 +9,17 @@ const read = (f) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
 const cfg = read('config.json'), data = read('data.json');
 const W = 860;
 const fmt = (v) => (v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(v));
-const txt = (x, y, size, fill, s, extra = '') => `<text x="${f2(x)}" y="${f2(y)}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
 
 // ---------- 2. timeline (git log) ----------
 function timeline(T) {
-  const a = new Anim(), P = 72, y0 = 92, n = cfg.timeline.length;
+  const a = new Anim(), P = 60, y0 = 88, n = cfg.timeline.length;
   let body = header(T, a, 'Experience');
   cfg.timeline.forEach((e, i) => {
     const y = y0 + i * P;
-    const link = i < n - 1 ? `<path d="M40 ${y + 18}V${y + P}" stroke="${T.border}" stroke-width="3"/>` : '';
-    const head = e.head ? `<tspan fill="${T.lit}" font-size="20">  (HEAD -> main)</tspan>` : '';
-    body += `<g class="${a.cls(0.3 + i * 0.35, true)}">${link}<path fill="${T.lit}" d="${rect(33, y + 2, 14)}"/>` +
-      `<text x="64" y="${y + 16}" font-size="26" fill="${T.text}">${esc(e.org)}${head}</text>` +
-      txt(64, y + 47, 23, T.dim, `${e.when} · ${e.role}`) + '</g>';
+    const link = i < n - 1 ? `<path d="M40 ${y + 14}V${y + P}" stroke="${T.border}" stroke-width="3"/>` : '';
+    const head = e.head ? txt(64 + textWidth(e.org, 22) + 12, y + 16, 16, T.lit, '(HEAD -> main)') : '';
+    body += `<g class="${a.cls(0.3 + i * 0.35, true)}">${link}<path fill="${T.lit}" d="${rect(34, y + 4, 12)}"/>` +
+      txt(64, y + 16, 22, T.text, e.org, 'font-weight="700"') + head + txt(64, y + 40, 17, T.dim, `${e.when} · ${e.role}`) + '</g>';
   });
   return shell(T, W, y0 + n * P + 10, 'Experience timeline', body, a);
 }
@@ -42,7 +40,7 @@ function stack(T) {
   cfg.stack.forEach((s, i) => {
     const x = 30 + (i % 3) * 270, y = 80 + Math.floor(i / 3) * 130;
     body += `<g class="${a.cls(0.3 + i * 0.3, true)}"><rect x="${x}" y="${y}" width="252" height="104" rx="8" fill="${T.off}"/>` +
-      `<g transform="translate(${x + 14} ${y + 12})">${ICONS[s](T)}</g>` + txt(x + 102, y + 61, 24, T.text, s) + '</g>';
+      `<g transform="translate(${x + 14} ${y + 12})">${ICONS[s](T)}</g>` + txt(x + 102, y + 58, 20, T.text, s, 'font-weight="700"') + '</g>';
   });
   return shell(T, W, 350, 'Tech stack: ' + cfg.stack.join(', '), body, a);
 }
@@ -76,11 +74,11 @@ function stats(T) {
       const y = base - (j + 1) * 28 + 4;
       body += `<g class="${a.cls(0.3 + i * 0.3 + j * 0.07)}"><path fill="${T.shades[Math.min(4, Math.floor((j / ROWS) * 5))]}" d="${rect(cx - 26, y, 24)}${rect(cx + 2, y, 24)}"/></g>`;
     }
-    body += `<g class="${a.cls(0.3 + i * 0.3 + n * 0.07)}">${txt(cx, 98, 26, T.text, fmt(v), 'text-anchor="middle"')}</g>` +
-      txt(cx, 424, 20, T.dim, label, 'text-anchor="middle"');
+    body += `<g class="${a.cls(0.3 + i * 0.3 + n * 0.07)}">${txt(cx, 98, 22, T.text, fmt(v), 'text-anchor="middle" font-weight="700"')}</g>` +
+      txt(cx, 424, 16, T.dim, label, 'text-anchor="middle"');
   });
   const langs = langList(), counts = alloc(langs.map((l) => l.v), 40);
-  body += txt(500, 98, 22, T.dim, 'languages') +
+  body += txt(500, 98, 17, T.dim, 'languages') +
     `<path fill="${T.off}" d="${Array.from({ length: 40 }, (_, i) => rect(500 + (i % 8) * 36, 114 + Math.floor(i / 8) * 36, 30)).join('')}"/>`;
   let k = 0;
   langs.forEach((l, li) => {
@@ -90,8 +88,8 @@ function stats(T) {
     }
   });
   langs.forEach((l, i) => {
-    const y = 322 + i * 30, pct = l.pct < 1 ? '<1' : Math.round(l.pct);
-    body += `<g class="${a.cls(2.4 + i * 0.12)}"><path fill="${l.color ?? T.dim}" d="${rect(500, y - 15, 16)}"/>${txt(526, y, 22, T.text, `${l.name} ${pct}%`)}</g>`;
+    const y = 322 + i * 28, pct = l.pct < 1 ? '<1' : Math.round(l.pct);
+    body += `<g class="${a.cls(2.4 + i * 0.12)}"><path fill="${l.color ?? T.dim}" d="${rect(500, y - 13, 14)}"/>${txt(524, y, 17, T.text, `${l.name} ${pct}%`)}</g>`;
   });
   const alt = `Last 12 months: ${S.contribs} contributions on ${active} active days; ${S.stars} stars on ${S.repos} public repos. Top languages: ${langs.map((l) => l.name).join(', ')}`;
   return [shell(T, W, 460, alt, body, a), alt];
@@ -124,8 +122,8 @@ function contrib(T) {
     if (m !== lastMonth) { starts.push([c, m]); lastMonth = m; }
   });
   if (starts.length > 1 && starts[1][0] < 3) starts.shift(); // first month is a sliver: label the next one instead
-  starts.forEach(([c, m]) => { labels += txt(gx + c * pitch, gy - 10, 20, T.dim, MONTHS[m]); });
-  [['Mon', 1], ['Wed', 3], ['Fri', 5]].forEach(([d, row]) => { labels += txt(30, gy + row * pitch + sq * 0.85, 18, T.dim, d); });
+  starts.forEach(([c, m]) => { labels += txt(gx + c * pitch, gy - 10, 15, T.dim, MONTHS[m]); });
+  [['Mon', 1], ['Wed', 3], ['Fri', 5]].forEach(([d, row]) => { labels += txt(30, gy + row * pitch + sq * 0.85, 14, T.dim, d); });
   body += `<g class="${a.cls(0.2)}">${labels}</g>`;
   weeks.forEach((w, c) => {
     const d = ['', '', '', '', ''];
@@ -133,30 +131,30 @@ function contrib(T) {
     body += `<g class="${a.cls(0.2 + (c * 2.0) / n)}">` + d.map((p, l) => (p ? `<path fill="${l ? T.shades[l] : T.off}" d="${p}"/>` : '')).join('') + '</g>';
   });
   const gb = gy + 7 * pitch;
-  const legend = txt(W - 30 - 5 * 16 - 52 - 6 - 44, gb + 24, 18, T.dim, 'Less') +
-    [T.off, ...T.shades.slice(1)].map((c, i) => `<path fill="${c}" d="${rrect(W - 30 - 5 * 16 - 56 + i * 16, gb + 10, 13, 3)}"/>`).join('') + txt(W - 30 - 44, gb + 24, 18, T.dim, 'More');
+  const legend = txt(W - 30 - 5 * 16 - 52 - 6 - 44, gb + 24, 14, T.dim, 'Less') +
+    [T.off, ...T.shades.slice(1)].map((c, i) => `<path fill="${c}" d="${rrect(W - 30 - 5 * 16 - 56 + i * 16, gb + 10, 13, 3)}"/>`).join('') + txt(W - 30 - 44, gb + 24, 14, T.dim, 'More');
   body += `<g class="${a.cls(2.2)}">${legend}</g>`;
-  const { cur, best } = streaks(), y = gb + 100;
+  const { cur, best } = streaks(), y = gb + 84;
   [[cur, 'current streak (days)'], [best, 'longest streak (days)'], [data.totalContributions, 'contributions']].forEach(([v, label], i) => {
-    body += `<g class="${a.cls(2.4 + i * 0.2)}">${txt(30 + i * 290, y, 44, T.text, fmt(v))}${txt(30 + i * 290, y + 30, 20, T.dim, label)}</g>`;
+    body += `<g class="${a.cls(2.4 + i * 0.2)}">${txt(30 + i * 290, y, 34, T.text, fmt(v), 'font-weight="700"')}${txt(30 + i * 290, y + 26, 16, T.dim, label)}</g>`;
   });
   const alt = `Contributions in the last year: ${data.totalContributions}. Current streak ${cur} days, longest ${best} days`;
-  return [shell(T, W, Math.round(y + 50), alt, body, a), alt];
+  return [shell(T, W, Math.round(y + 42), alt, body, a), alt];
 }
 
 // ---------- 6. project cards (one SVG each, wrapped in <a>) ----------
 function card(T, i) {
   const c = data.cards[i], a = new Anim(), t = 0.3 + i * 0.45;
-  const size = Math.min(24, Math.floor(370 / (c.name.length * 0.6)));
-  const desc = wrap(c.description || '(no description yet)', 30, 2);
+  const size = Math.min(20, Math.floor(370 / (c.name.length * 0.6)));
+  const desc = wrap(c.description || '(no description yet)', 36, 2);
   const lang = c.language;
-  const g = `<rect x="2" y="2" width="416" height="192" rx="12" fill="${T.bg}" stroke="${T.border}"/>` +
+  const g = `<rect x="2" y="2" width="416" height="160" rx="12" fill="${T.bg}" stroke="${T.border}"/>` +
     [1, 2, 3].map((k) => `<path fill="${T.shades[k]}" d="${rect(24 + (k - 1) * 16, 24, 12)}"/>`).join('') +
-    txt(24, 78, size, T.text, c.name, 'font-weight="700"') +
-    desc.map((l, k) => txt(24, 108 + k * 26, 20, T.dim, l)).join('') +
-    (lang ? `<path fill="${lang.color ?? T.lit}" d="${rect(24, 157, 16)}"/>${txt(48, 172, 20, T.dim, lang.name)}` : '') +
-    txt(396, 172, 20, T.dim, `${c.stars} stars`, 'text-anchor="end"');
-  return shell(T, 420, 212, `Repository ${c.name}${c.description ? ': ' + c.description : ''}`, `<g class="${a.cls(t, true)}">${g}</g>`, a, { panel: false });
+    txt(24, 68, size, T.text, c.name, 'font-weight="700"') +
+    desc.map((l, k) => txt(24, 96 + k * 22, 16, T.dim, l)).join('') +
+    (lang ? `<path fill="${lang.color ?? T.lit}" d="${rect(24, 128, 14)}"/>${txt(46, 141, 16, T.dim, lang.name)}` : '') +
+    txt(396, 141, 16, T.dim, `${c.stars} stars`, 'text-anchor="end"');
+  return shell(T, 420, 184, `Repository ${c.name}${c.description ? ': ' + c.description : ''}`, `<g class="${a.cls(t, true)}">${g}</g>`, a, { panel: false });
 }
 
 // ---------- 7. links + footer ----------
@@ -166,16 +164,16 @@ const LINK_ICON = {
 };
 function link(T, i) {
   const l = cfg.links[i], a = new Anim();
-  const g = `<rect x="2" y="2" width="${W - 4}" height="68" rx="10" fill="${T.bg}" stroke="${T.border}"/><g transform="translate(26 13)">${LINK_ICON[l.id](T)}</g>` +
-    `<text x="94" y="47" font-size="28" fill="${T.dim}">${esc(l.label)}  <tspan fill="${T.text}">${esc(l.text)}</tspan></text>` + txt(W - 30, 48, 30, T.lit, '>', 'text-anchor="end"');
-  return shell(T, W, 88, `${l.label}: ${l.text}`, `<g class="${a.cls(0.2 + i * 0.3, true)}">${g}</g>`, a, { panel: false });
+  const g = `<rect x="2" y="2" width="${W - 4}" height="56" rx="10" fill="${T.bg}" stroke="${T.border}"/><g transform="translate(24 8) scale(.8)">${LINK_ICON[l.id](T)}</g>` +
+    txt(80, 36, 21, T.dim, l.label) + txt(80 + textWidth(l.label, 21) + 16, 36, 21, T.text, l.text, 'font-weight="700"') + txt(W - 30, 36, 21, T.lit, '>', 'text-anchor="end"');
+  return shell(T, W, 72, `${l.label}: ${l.text}`, `<g class="${a.cls(0.2 + i * 0.3, true)}">${g}</g>`, a, { panel: false });
 }
 function footer(T) {
   const a = new Anim(), N = 40;
-  let body = txt(30, 58, 28, T.text, '$ git push origin main', '') + `<path fill="${T.off}" d="${Array.from({ length: N }, (_, i) => rect(30 + i * 19.5, 84, 16)).join('')}"/>`;
-  for (let i = 0; i < N; i++) body += `<g class="${a.cls(0.6 + i * 0.05)}"><path fill="${T.lit}" d="${rect(30 + i * 19.5, 84, 16)}"/></g>`;
-  body += `<g class="${a.cls(2.8)}">${txt(30, 138, 22, T.dim, '100% done · main -> main')}</g>`;
-  return shell(T, W, 160, 'git push origin main, 100% done', body, a);
+  let body = txt(30, 48, 22, T.text, '$ git push origin main', 'font-weight="700"') + `<path fill="${T.off}" d="${Array.from({ length: N }, (_, i) => rect(30 + i * 19.5, 70, 16)).join('')}"/>`;
+  for (let i = 0; i < N; i++) body += `<g class="${a.cls(0.6 + i * 0.05)}"><path fill="${T.lit}" d="${rect(30 + i * 19.5, 70, 16)}"/></g>`;
+  body += `<g class="${a.cls(2.8)}">${txt(30, 118, 16, T.dim, '100% done · main -> main')}</g>`;
+  return shell(T, W, 136, 'git push origin main, 100% done', body, a);
 }
 
 // ---------- write everything ----------

@@ -46,22 +46,6 @@ function stack(T) {
 }
 
 // ---------- 4. stats + languages ----------
-function alloc(vals, total) { // largest-remainder split of `total` cells
-  const sum = vals.reduce((s, v) => s + v, 0);
-  if (!sum) return vals.map(() => 0);
-  const raw = vals.map((v) => (v / sum) * total), base = raw.map(Math.floor);
-  const left = total - base.reduce((s, v) => s + v, 0);
-  raw.map((r, i) => [r - base[i], i]).sort((x, y) => y[0] - x[0]).slice(0, left).forEach(([, i]) => base[i]++);
-  return base;
-}
-function langList() {
-  const all = data.languages, top = all.slice(0, 4);
-  const other = all.slice(4).reduce((s, l) => s + l.bytes, 0);
-  const sum = all.reduce((s, l) => s + l.bytes, 0) || 1;
-  const items = top.map((l) => ({ name: l.name, color: l.color, v: l.bytes }));
-  if (other) items.push({ name: 'Other', color: null, v: other });
-  return items.map((i) => ({ ...i, pct: (i.v / sum) * 100 }));
-}
 function stats(T) {
   const a = new Anim(), S = data.stats;
   const active = data.calendar.flat().filter((d) => d.count > 0).length;
@@ -69,7 +53,7 @@ function stats(T) {
   const max = Math.max(...bars.map(([, v]) => v), 1), ROWS = 10, base = 390;
   let body = header(T, a, 'Stats · last 12 months');
   bars.forEach(([label, v], i) => {
-    const cx = 64 + i * 120, n = v ? Math.max(1, Math.round(ROWS * Math.sqrt(v / max))) : 0; // sqrt scale; exact value is printed above
+    const cx = 115 + i * 210, n = v ? Math.max(1, Math.round(ROWS * Math.sqrt(v / max))) : 0; // sqrt scale; exact value is printed above
     for (let j = 0; j < n; j++) {
       const y = base - (j + 1) * 28 + 4;
       body += `<g class="${a.cls(0.3 + i * 0.3 + j * 0.07)}"><path fill="${T.shades[Math.min(4, Math.floor((j / ROWS) * 5))]}" d="${rect(cx - 26, y, 24)}${rect(cx + 2, y, 24)}"/></g>`;
@@ -77,22 +61,8 @@ function stats(T) {
     body += `<g class="${a.cls(0.3 + i * 0.3 + n * 0.07)}">${txt(cx, 98, 22, T.text, fmt(v), 'text-anchor="middle" font-weight="700"')}</g>` +
       txt(cx, 424, 16, T.dim, label, 'text-anchor="middle"');
   });
-  const langs = langList(), counts = alloc(langs.map((l) => l.v), 40);
-  body += txt(500, 98, 17, T.dim, 'languages') +
-    `<path fill="${T.off}" d="${Array.from({ length: 40 }, (_, i) => rect(500 + (i % 8) * 36, 114 + Math.floor(i / 8) * 36, 30)).join('')}"/>`;
-  let k = 0;
-  langs.forEach((l, li) => {
-    const color = l.color ?? T.dim;
-    for (let c = 0; c < counts[li]; c++, k++) {
-      body += `<g class="${a.cls(0.3 + k * 0.045)}"><path fill="${color}" d="${rect(500 + (k % 8) * 36, 114 + Math.floor(k / 8) * 36, 30)}"/></g>`;
-    }
-  });
-  langs.forEach((l, i) => {
-    const y = 322 + i * 28, pct = l.pct < 1 ? '<1' : Math.round(l.pct);
-    body += `<g class="${a.cls(2.4 + i * 0.12)}"><path fill="${l.color ?? T.dim}" d="${rect(500, y - 13, 14)}"/>${txt(524, y, 17, T.text, `${l.name} ${pct}%`)}</g>`;
-  });
-  const alt = `Last 12 months: ${S.contribs} contributions on ${active} active days; ${S.stars} stars on ${S.repos} public repos. Top languages: ${langs.map((l) => l.name).join(', ')}`;
-  return [shell(T, W, 460, alt, body, a), alt];
+  const alt = `Last 12 months: ${S.contribs} contributions on ${active} active days; ${S.stars} stars on ${S.repos} public repos`;
+  return [shell(T, W, 450, alt, body, a), alt];
 }
 
 // ---------- 5. contribution graph + streak ----------

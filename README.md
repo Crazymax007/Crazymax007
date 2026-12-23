@@ -15,12 +15,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="Last 12 months: 859 commits, 0 PRs, 0 issues; 0 stars on 4 public repos. Top languages: JavaScript, Python, CSS, Shell, Other" width="100%">
+  <img src="assets/stats-light.svg" alt="Last 12 months: 863 commits, 0 PRs, 0 issues; 0 stars on 5 public repos. Top languages: JavaScript, Python, CSS, Shell, Other" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg">
-  <img src="assets/contrib-light.svg" alt="Contributions in the last year: 861. Current streak 2 days, longest 7 days" width="100%">
+  <img src="assets/contrib-light.svg" alt="Contributions in the last year: 866. Current streak 3 days, longest 7 days" width="100%">
 </picture>
 
 <a href="https://github.com/Crazymax007/logistics-erp-webapp">

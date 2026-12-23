@@ -106,16 +106,36 @@ function streaks() {
   for (const d of days) { run = d.count > 0 ? run + 1 : 0; best = Math.max(best, run); }
   return { cur, best };
 }
+const rrect = (x, y, s, r) => { // rounded square path, like GitHub's own graph
+  const m = f2(s - 2 * r), a = `a${f2(r)} ${f2(r)} 0 0 1`;
+  return `M${f2(x + r)} ${f2(y)}h${m}${a} ${f2(r)} ${f2(r)}v${m}${a} ${f2(-r)} ${f2(r)}h${f2(-s + 2 * r)}${a} ${f2(-r)} ${f2(-r)}v${f2(-s + 2 * r)}${a} ${f2(r)} ${f2(-r)}z`;
+};
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function contrib(T) {
-  const a = new Anim(), weeks = data.calendar, n = weeks.length, pitch = 800 / n, sq = pitch * 0.82;
+  const a = new Anim(), weeks = data.calendar, n = weeks.length, gx = 84, gy = 88, pitch = (W - gx - 30) / n, sq = pitch * 0.82, r = sq * 0.2;
   const LV = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
   let body = header(T, a, 'Contributions · last year');
+  // month names + Mon/Wed/Fri, same idea as GitHub's graph
+  let labels = '', lastMonth = -1;
+  const starts = []; // [column, month] where a new month begins
+  weeks.forEach((w, c) => {
+    const m = new Date(w[0].date + 'T00:00:00Z').getUTCMonth();
+    if (m !== lastMonth) { starts.push([c, m]); lastMonth = m; }
+  });
+  if (starts.length > 1 && starts[1][0] < 3) starts.shift(); // first month is a sliver: label the next one instead
+  starts.forEach(([c, m]) => { labels += txt(gx + c * pitch, gy - 10, 20, T.dim, MONTHS[m]); });
+  [['Mon', 1], ['Wed', 3], ['Fri', 5]].forEach(([d, row]) => { labels += txt(30, gy + row * pitch + sq * 0.85, 18, T.dim, d); });
+  body += `<g class="${a.cls(0.2)}">${labels}</g>`;
   weeks.forEach((w, c) => {
     const d = ['', '', '', '', ''];
-    for (const day of w) d[LV[day.level]] += rect(30 + c * pitch, 80 + new Date(day.date + 'T00:00:00Z').getUTCDay() * pitch, sq);
+    for (const day of w) d[LV[day.level]] += rrect(gx + c * pitch, gy + new Date(day.date + 'T00:00:00Z').getUTCDay() * pitch, sq, r);
     body += `<g class="${a.cls(0.2 + (c * 2.0) / n)}">` + d.map((p, l) => (p ? `<path fill="${l ? T.shades[l] : T.off}" d="${p}"/>` : '')).join('') + '</g>';
   });
-  const { cur, best } = streaks(), y = 80 + 7 * pitch + 56;
+  const gb = gy + 7 * pitch;
+  const legend = txt(W - 30 - 5 * 16 - 52 - 6 - 44, gb + 24, 18, T.dim, 'Less') +
+    [T.off, ...T.shades.slice(1)].map((c, i) => `<path fill="${c}" d="${rrect(W - 30 - 5 * 16 - 56 + i * 16, gb + 10, 13, 3)}"/>`).join('') + txt(W - 30 - 44, gb + 24, 18, T.dim, 'More');
+  body += `<g class="${a.cls(2.2)}">${legend}</g>`;
+  const { cur, best } = streaks(), y = gb + 100;
   [[cur, 'current streak (days)'], [best, 'longest streak (days)'], [data.totalContributions, 'contributions']].forEach(([v, label], i) => {
     body += `<g class="${a.cls(2.4 + i * 0.2)}">${txt(30 + i * 290, y, 44, T.text, fmt(v))}${txt(30 + i * 290, y + 30, 20, T.dim, label)}</g>`;
   });

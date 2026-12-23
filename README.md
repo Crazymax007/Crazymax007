@@ -14,25 +14,25 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=0bb9cc3e">
-  <img src="assets/stats-light.svg?v=dc572627" alt="Last 12 months: 866 contributions on 209 active days; 0 stars on 5 public repos. Top languages: JavaScript, Python, CSS, Shell, Other" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=865b2b3f">
+  <img src="assets/stats-light.svg?v=cb9adaf1" alt="Last 12 months: 872 contributions on 209 active days; 0 stars on 5 public repos. Top languages: JavaScript, Python, CSS, Shell, Other" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=3bbbebb3">
-  <img src="assets/contrib-light.svg?v=6c4e94e1" alt="Contributions in the last year: 866. Current streak 3 days, longest 7 days" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=2d0d94b7">
+  <img src="assets/contrib-light.svg?v=785a96a8" alt="Contributions in the last year: 872. Current streak 3 days, longest 7 days" width="100%">
 </picture>
 
 <a href="https://github.com/Crazymax007/logistics-erp-webapp">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.svg?v=d81ee499">
-  <img src="assets/card-0-light.svg?v=9a2b6ead" alt="Repository logistics-erp-webapp" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.svg?v=1e055ac4">
+  <img src="assets/card-0-light.svg?v=fd105402" alt="Repository logistics-erp-webapp: ERP web app for logistics: finance, stock and reports" width="49%">
 </picture>
 </a>
 <a href="https://github.com/Crazymax007/vegetable-production-webapp">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg?v=34ec5f95">
-  <img src="assets/card-1-light.svg?v=463926c0" alt="Repository vegetable-production-webapp" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg?v=81f95e4b">
+  <img src="assets/card-1-light.svg?v=f9aeba63" alt="Repository vegetable-production-webapp: Crop planning web app: forecast plantings, manage orders" width="49%">
 </picture>
 </a>
 <a href="https://github.com/Crazymax007/manga-pip">

@@ -1,6 +1,6 @@
 {
  "stats": {
-  "contribs": 866,
+  "contribs": 872,
   "stars": 0,
   "repos": 5
  },
@@ -8,7 +8,7 @@
   {
    "name": "JavaScript",
    "color": "#f1e05a",
-   "bytes": 275824
+   "bytes": 277207
   },
   {
    "name": "Python",
@@ -31,7 +31,7 @@
    "bytes": 794
   }
  ],
- "totalContributions": 866,
+ "totalContributions": 872,
  "calendar": [
   [
    {
@@ -1975,22 +1975,22 @@
    },
    {
     "date": "2026-12-23",
-    "count": 5,
-    "level": "SECOND_QUARTILE"
+    "count": 11,
+    "level": "FOURTH_QUARTILE"
    }
   ]
  ],
  "cards": [
   {
    "name": "logistics-erp-webapp",
-   "description": null,
+   "description": "ERP web app for logistics: finance, stock and reports",
    "url": "https://github.com/Crazymax007/logistics-erp-webapp",
    "stars": 0,
    "language": null
   },
   {
    "name": "vegetable-production-webapp",
-   "description": null,
+   "description": "Crop planning web app: forecast plantings, manage orders",
    "url": "https://github.com/Crazymax007/vegetable-production-webapp",
    "stars": 0,
    "language": {

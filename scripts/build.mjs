@@ -1,5 +1,6 @@
 // Builds every SVG in assets/, README.md and preview.html from config.json + data.json.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { THEMES, Anim, shell, header, rect, f2, esc, wrap } from './lib.mjs';
 import { heroSvg } from './hero.mjs';
 
@@ -191,8 +192,10 @@ for (const [name, T] of Object.entries(THEMES)) {
   put('footer', footer(T));
 }
 
+// ?v=<hash of the file> busts GitHub's image cache whenever an SVG actually changes
+const src = (id, theme) => `assets/${id}-${theme}.svg?v=${createHash('md5').update(readFileSync(new URL(`assets/${id}-${theme}.svg`, root))).digest('hex').slice(0, 8)}`;
 const pic = (id, alt, w = '100%') =>
-  `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="assets/${id}-dark.svg">\n  <img src="assets/${id}-light.svg" alt="${esc(alt)}" width="${w}">\n</picture>`;
+  `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${src(id, 'dark')}">\n  <img src="${src(id, 'light')}" alt="${esc(alt)}" width="${w}">\n</picture>`;
 const readme = [
   pic('hero', `${cfg.name}, Software Developer`),
   pic('timeline', 'Experience: ' + cfg.timeline.map((e) => `${e.org}, ${e.role} (${e.when})`).join('; ')),

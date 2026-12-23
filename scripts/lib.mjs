@@ -1,5 +1,5 @@
 // Shared bits: themes, animation keyframe registry, SVG shell.
-export const CYCLE = 12; // seconds; every animated element uses this same duration
+export const CYCLE = 4; // seconds; every animated element shares this duration and plays once
 export const FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 
 export const THEMES = {
@@ -22,7 +22,7 @@ export function rng(seed) { // mulberry32: same seed -> same SVG bytes, so Actio
 }
 
 // Each distinct start time gets one @keyframes. The "delay" lives in the percentages, so all
-// elements share one duration and the whole scene resets together on every loop.
+// elements share one duration; the scene plays once and stays assembled.
 export class Anim {
   m = new Map();
   cls(t, rise = false) {
@@ -31,11 +31,11 @@ export class Anim {
     return this.m.get(k);
   }
   css() {
-    let s = `[class^=a]{animation-duration:${CYCLE}s;animation-timing-function:linear;animation-iteration-count:infinite}`;
+    let s = `[class^=a]{animation-duration:${CYCLE}s;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:both}`;
     for (const [k, n] of this.m) {
       const rise = k[0] === 'r', p = f2((+k.slice(1) / CYCLE) * 100);
       const from = rise ? ';transform:translateY(16px)' : '', to = rise ? ';transform:none' : '';
-      s += `.${n}{animation-name:${n}}@keyframes ${n}{0%,${p}%{opacity:0${from}}${f2(p + (rise ? 2 : 1.2))}%,94%{opacity:1${to}}100%{opacity:0${to}}}`;
+      s += `.${n}{animation-name:${n}}@keyframes ${n}{0%,${p}%{opacity:0${from}}${f2(p + (rise ? 2 : 1.2))}%,100%{opacity:1${to}}}`;
     }
     return s;
   }

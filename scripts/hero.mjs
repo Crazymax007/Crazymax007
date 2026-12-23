@@ -81,5 +81,5 @@ export function heroSvg(name) {
     `<g class="${a.cls(0.2)}"><text x="${nx}" y="${ny - 28}" font-size="24" fill="${T.text}">$ whoami</text></g>` +
     `<g class="${a.cls(2.6)}"><text x="${nx}" y="${sy}" font-size="28" fill="${T.dim}">Software Developer</text>` +
     `<rect class="cur" x="${f2(nx + 19 * 16.9 + 6)}" y="${sy - 22}" width="14" height="26" fill="${T.text}"/></g>`;
-  return shell(T, W, H, 'AMMARIN, Software Developer', body, a, { extra: '.cur{animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}' });
+  return shell(T, W, H, 'AMMARIN, Software Developer', body, a);
 }

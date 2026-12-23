@@ -1,0 +1,50 @@
+{
+  "user": "Crazymax007",
+  "name": "AMMARIN",
+  "timeline": [
+    {
+      "org": "Lianudom (Phuket)",
+      "when": "2025-07 → now",
+      "role": "Software Developer, SA + PM",
+      "head": true
+    },
+    {
+      "org": "PAF Logistics",
+      "when": "2025-04",
+      "role": "Freelance Web Developer"
+    },
+    {
+      "org": "Hidden Gems Tech",
+      "when": "2024-11 → 2025-01",
+      "role": "Full-Stack Developer (part-time)"
+    }
+  ],
+  "stack": [
+    "Vue",
+    "Nuxt",
+    "NestJS",
+    "TypeScript",
+    "n8n",
+    "Supabase"
+  ],
+  "cards": [
+    "logistics-erp-webapp",
+    "vegetable-production-webapp",
+    "manga-pip",
+    "prank-collection"
+  ],
+  "links": [
+    {
+      "id": "instagram",
+      "label": "instagram",
+      "text": "@crazymax.png",
+      "href": "https://www.instagram.com/crazymax.png/"
+    },
+    {
+      "id": "email",
+      "label": "email",
+      "text": "ammarin.dokyisun@gmail.com",
+      "href": "mailto:ammarin.dokyisun@gmail.com"
+    }
+  ]
+}

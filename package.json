@@ -1,0 +1,16 @@
+{
+  "name": "profile-readme",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

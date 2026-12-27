@@ -14,13 +14,13 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=88c314e2">
-  <img src="assets/stats-light.svg?v=7d9e371a" alt="Last 12 months: 897 contributions on 211 active days; 0 stars on 5 public repos" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=e5f8de86">
+  <img src="assets/stats-light.svg?v=7a637949" alt="Last 12 months: 903 contributions on 207 active days; 0 stars on 5 public repos" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=6849169f">
-  <img src="assets/contrib-light.svg?v=3d5d2411" alt="Contributions in the last year: 897. Current streak 5 days, longest 7 days" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=bca3d94c">
+  <img src="assets/contrib-light.svg?v=2290251d" alt="Contributions in the last year: 903. Current streak 1 days, longest 7 days" width="100%">
 </picture>
 
 <a href="https://github.com/Crazymax007/logistics-erp-webapp">

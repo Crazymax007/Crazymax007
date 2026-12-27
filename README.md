@@ -14,8 +14,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=e5f8de86">
-  <img src="assets/stats-light.svg?v=7a637949" alt="Last 12 months: 903 contributions on 207 active days; 0 stars on 5 public repos" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=96c152c9">
+  <img src="assets/stats-light.svg?v=526a66b4" alt="Last 12 months: 903 contributions on 207 active days; 0 stars on 6 public repos" width="100%">
 </picture>
 
 <picture>
@@ -23,28 +23,34 @@
   <img src="assets/contrib-light.svg?v=2290251d" alt="Contributions in the last year: 903. Current streak 1 days, longest 7 days" width="100%">
 </picture>
 
+<a href="https://github.com/Crazymax007/mokkram-coffee">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.svg?v=12b1cf02">
+  <img src="assets/card-0-light.svg?v=2c9f3516" alt="Repository mokkram-coffee: เว็บไร่กาแฟสองภาษา (ไทย/อังกฤษ) ทำด้วย WordPress และธีมที่เขียนเอง พร้อมถุงกาแฟ 3 มิติที่เลื่อนแล้วพาย้อนกลับไปถึงต้น · Bilingual WordPress demo with a custom block theme and a scroll-driven 3D coffee bag (three.js)" width="100%">
+</picture>
+</a>
 <a href="https://github.com/Crazymax007/logistics-erp-webapp">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-0-dark.svg?v=bb44b7b4">
-  <img src="assets/card-0-light.svg?v=9796151e" alt="Repository logistics-erp-webapp: ERP web app for logistics: finance, stock and reports" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg?v=b950517d">
+  <img src="assets/card-1-light.svg?v=29de9830" alt="Repository logistics-erp-webapp: ERP web app for logistics: finance, stock and reports" width="49%">
 </picture>
 </a>
 <a href="https://github.com/Crazymax007/vegetable-production-webapp">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-1-dark.svg?v=4149a801">
-  <img src="assets/card-1-light.svg?v=0b6e3f09" alt="Repository vegetable-production-webapp: Crop planning web app: forecast plantings, manage orders" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-2-dark.svg?v=e6dfd90d">
+  <img src="assets/card-2-light.svg?v=35f24cc1" alt="Repository vegetable-production-webapp: Crop planning web app: forecast plantings, manage orders" width="49%">
 </picture>
 </a>
 <a href="https://github.com/Crazymax007/manga-pip">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-2-dark.svg?v=a0e68773">
-  <img src="assets/card-2-light.svg?v=779ed17e" alt="Repository manga-pip: อ่านการ์ตูนในหน้าต่างลอยแบบ Picture-in-Picture" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-3-dark.svg?v=6b1223bc">
+  <img src="assets/card-3-light.svg?v=22be588e" alt="Repository manga-pip: อ่านการ์ตูนในหน้าต่างลอยแบบ Picture-in-Picture" width="49%">
 </picture>
 </a>
 <a href="https://github.com/Crazymax007/prank-collection">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/card-3-dark.svg?v=eb339285">
-  <img src="assets/card-3-light.svg?v=8c4d8f86" alt="Repository prank-collection: ชุดสคริปต์อัตโนมัติสุดกวนและแสบ ๆ สำหรับ macOS มีฟีเจอร์อย่างระบบป้องกันผู้บุกรุก ที่จะล็อกหน้าจอและแสดงรูปภาพเตือนทันทีเมื่อมีคนมาแตะเครื่องคุณ เป็นต้น" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/card-4-dark.svg?v=1da6d15d">
+  <img src="assets/card-4-light.svg?v=71992193" alt="Repository prank-collection: ชุดสคริปต์อัตโนมัติสุดกวนและแสบ ๆ สำหรับ macOS มีฟีเจอร์อย่างระบบป้องกันผู้บุกรุก ที่จะล็อกหน้าจอและแสดงรูปภาพเตือนทันทีเมื่อมีคนมาแตะเครื่องคุณ เป็นต้น" width="49%">
 </picture>
 </a>
 

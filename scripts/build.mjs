@@ -113,18 +113,21 @@ function contrib(T) {
 }
 
 // ---------- 6. project cards (one SVG each, wrapped in <a>) ----------
+// with an odd number of cards the first one takes a whole row, so no row is left half empty
+const wide = (i) => i === 0 && data.cards.length % 2 === 1;
+// bilingual descriptions are written "Thai · English"; the card shows the first part
 function card(T, i) {
-  const c = data.cards[i], a = new Anim(), t = 0.3 + i * 0.45;
+  const c = data.cards[i], a = new Anim(), t = 0.3 + i * 0.45, w = wide(i) ? W : 420;
   const size = Math.min(20, Math.floor(370 / (c.name.length * 0.6)));
-  const desc = wrap(c.description || '(no description yet)', 36, 2);
+  const desc = wrap((c.description || '(no description yet)').split(' · ')[0], wide(i) ? 68 : 36, 2);
   const lang = c.language;
-  const g = `<rect x="2" y="2" width="416" height="160" rx="12" fill="${T.bg}" stroke="${T.border}"/>` +
+  const g = `<rect x="2" y="2" width="${w - 4}" height="160" rx="12" fill="${T.bg}" stroke="${T.border}"/>` +
     [1, 2, 3].map((k) => `<path fill="${T.shades[k]}" d="${rect(24 + (k - 1) * 16, 24, 12)}"/>`).join('') +
     txt(24, 68, size, T.text, c.name, 'font-weight="700"') +
     desc.map((l, k) => txt(24, 96 + k * 22, 16, T.dim, l)).join('') +
     (lang ? `<path fill="${lang.color ?? T.lit}" d="${rect(24, 128, 14)}"/>${txt(46, 141, 16, T.dim, lang.name)}` : '') +
-    txt(396, 141, 16, T.dim, `${c.stars} stars`, 'text-anchor="end"');
-  return shell(T, 420, 184, `Repository ${c.name}${c.description ? ': ' + c.description : ''}`, `<g class="${a.cls(t, true)}">${g}</g>`, a, { panel: false });
+    txt(w - 24, 141, 16, T.dim, `${c.stars} stars`, 'text-anchor="end"');
+  return shell(T, w, 184, `Repository ${c.name}${c.description ? ': ' + c.description : ''}`, `<g class="${a.cls(t, true)}">${g}</g>`, a, { panel: false });
 }
 
 // ---------- 7. links + footer ----------
@@ -170,15 +173,15 @@ const readme = [
   pic('stack', 'Tech stack: ' + cfg.stack.join(', ')),
   pic('stats', alts.stats),
   pic('contrib', alts.contrib),
-  data.cards.map((c, i) => `<a href="${c.url}">\n${pic(`card-${i}`, `Repository ${c.name}${c.description ? ': ' + c.description : ''}`, '49%')}\n</a>`).join('\n'),
+  data.cards.map((c, i) => `<a href="${c.url}">\n${pic(`card-${i}`, `Repository ${c.name}${c.description ? ': ' + c.description : ''}`, wide(i) ? '100%' : '49%')}\n</a>`).join('\n'),
   cfg.links.map((l) => `<a href="${l.href}">\n${pic(`link-${l.id}`, `${l.label}: ${l.text}`)}\n</a>`).join('\n'),
   pic('footer', 'git push origin main, 100% done'),
 ].join('\n\n') + '\n';
 writeFileSync(new URL('README.md', root), readme);
 
 // preview.html: every section in dark/light, desktop and 360px phone width
-const ids = ['hero', 'timeline', 'stack', 'stats', 'contrib', 'card-0', 'card-1', 'card-2', 'card-3', ...cfg.links.map((l) => `link-${l.id}`), 'footer'];
-const col = (theme, w) => `<div style="width:${w}">${ids.map((id) => `<img src="assets/${id}-${theme}.svg" alt="${id}" style="${id.startsWith('card') ? 'width:49%;display:inline-block' : 'width:100%;display:block'};margin:0 0 6px">`).join('')}</div>`;
+const ids = ['hero', 'timeline', 'stack', 'stats', 'contrib', ...data.cards.map((_, i) => `card-${i}`), ...cfg.links.map((l) => `link-${l.id}`), 'footer'];
+const col = (theme, w) => `<div style="width:${w}">${ids.map((id) => `<img src="assets/${id}-${theme}.svg" alt="${id}" style="${id.startsWith('card') && !wide(+id.slice(5)) ? 'width:49%;display:inline-block' : 'width:100%;display:block'};margin:0 0 6px">`).join('')}</div>`;
 writeFileSync(new URL('preview.html', root), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile preview</title>
 <style>body{margin:0;font:13px ui-monospace,Menlo,monospace}.row{display:flex;flex-wrap:wrap;gap:24px;padding:20px;align-items:flex-start}.dark{background:#0d1117;color:#8b949e}.light{background:#fff;color:#57606a}</style>
 ${['dark', 'light'].map((t) => `<div class="row ${t}">${col(t, '830px')}${col(t, '360px')}</div>`).join('\n')}

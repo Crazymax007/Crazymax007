@@ -14,13 +14,13 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=70d95137">
-  <img src="assets/stats-light.svg?v=c0466be0" alt="Last 12 months: 943 contributions on 208 active days; 0 stars on 6 public repos" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=2523cf95">
+  <img src="assets/stats-light.svg?v=dee2ea91" alt="Last 12 months: 949 contributions on 210 active days; 0 stars on 6 public repos" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=2de0e9f6">
-  <img src="assets/contrib-light.svg?v=95dd012e" alt="Contributions in the last year: 943. Current streak 2 days, longest 7 days" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=be62367f">
+  <img src="assets/contrib-light.svg?v=b68b6778" alt="Contributions in the last year: 949. Current streak 4 days, longest 7 days" width="100%">
 </picture>
 
 <a href="https://github.com/Crazymax007/mokkram-coffee">

@@ -1950,6 +1950,11 @@
     "date": "2026-12-30",
     "count": 2,
     "level": "FIRST_QUARTILE"
+   },
+   {
+    "date": "2026-12-31",
+    "count": 0,
+    "level": "NONE"
    }
   ]
  ],

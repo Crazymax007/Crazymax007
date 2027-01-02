@@ -19,8 +19,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=d7217da1">
-  <img src="assets/contrib-light.svg?v=0258b3d8" alt="Contributions in the last year: 949. Current streak 0 days, longest 7 days" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contrib-dark.svg?v=6bc72343">
+  <img src="assets/contrib-light.svg?v=7c360801" alt="Contributions in the last year: 949. Current streak 0 days, longest 7 days" width="100%">
 </picture>
 
 <a href="https://github.com/Crazymax007/mokkram-coffee">
